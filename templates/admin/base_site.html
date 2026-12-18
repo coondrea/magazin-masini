@@ -1,0 +1,49 @@
+{% extends "admin/base.html" %}
+{% load static %}
+
+{% block title %}{% if subtitle %}{{ subtitle }} | {% endif %}{{ title }} | {{ site_title|default:_('Django site admin') }}{% endblock %}
+
+{% block extrahead %}
+{{ block.super }}
+<style>
+    html[data-theme="light"],
+    html[data-theme="dark"],
+    html[data-theme="auto"],
+    :root {
+        --primary: #2f6db5;
+        --secondary: #1f3a5f;
+        --primary-fg: #ffffff;
+        --body-bg: #eaf1f8;
+        --body-fg: #222222;
+        --body-quiet-color: #555555;
+        --body-loud-color: #000000;
+        --darkened-bg: #dde7f2;
+        --border-color: #b8c7d9;
+        --link-fg: #1f5fa8;
+        --header-bg: #1f3a5f;
+        --header-color: #ffffff;
+        --header-link-color: #ffffff;
+        --breadcrumbs-bg: #1f3a5f;
+        --breadcrumbs-fg: #ffffff;
+        --breadcrumbs-link-fg: #ffffff;
+        --selected-row: #ffe08a;
+    }
+    #nav-sidebar {
+        background-color: #cfe0f1;
+    }
+</style>
+{% endblock %}
+
+{% block branding %}
+<div id="site-name">
+    <a href="{% url 'admin:index' %}">
+        <img src="{% static 'imagini/logo.svg' %}" alt="Logo" style="height: 30px; vertical-align: middle; margin-right: 10px;">
+        {{ site_header|default:_('Django administration') }}
+    </a>
+</div>
+{% if user.is_anonymous %}
+{% include "admin/color_theme_toggle.html" %}
+{% endif %}
+{% endblock %}
+
+{% block nav-global %}{% endblock %}

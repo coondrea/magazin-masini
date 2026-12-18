@@ -1,0 +1,73 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block titlu %}Magazin Mașini{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/nav.css' %}">
+    <link rel="stylesheet" href="{% static 'css/mesaje.css' %}">
+</head>
+<body>
+    <header>
+        <div class="logo">Magazin Mașini</div>
+        {% url 'index' as acasa %}
+        {% url 'despre' as pagina_despre %}
+        <nav>
+            <ul class="meniu">
+                <li>
+                    <a href="{{ acasa }}">Acasă</a>
+                    <ul class="submeniu">
+                        <li><a href="{{ acasa }}#banner">Bun venit</a></li>
+                        <li><a href="{{ acasa }}#categorii">Categorii</a></li>
+                        <li><a href="{{ acasa }}#recomandate">Mașini recomandate</a></li>
+                        <li><a href="{{ acasa }}#branduri">Branduri</a></li>
+                    </ul>
+                </li>
+                <li>
+                    <a href="{{ pagina_despre }}">Despre</a>
+                    <ul class="submeniu">
+                        <li><a href="{{ pagina_despre }}#prezentare">Prezentarea firmei</a></li>
+                        <li><a href="{{ pagina_despre }}#sedii">Sediile noastre</a></li>
+                    </ul>
+                </li>
+                <li><a href="{% url 'istoric' %}">Istoric</a></li>
+                <li><a href="{% url 'produse' %}">Produse</a></li>
+                <li><a href="{% url 'servicii' %}">Servicii</a></li>
+                <li><a href="{% url 'categorii' %}">Categorii</a></li>
+                <li><a href="{% url 'contact' %}">Contact</a></li>
+                <li><a href="{% url 'cos_virtual' %}">Coș virtual</a></li>
+                {% if user.is_authenticated %}
+                    <li><a href="{% url 'profil' %}">Profilul meu</a></li>
+                    <li><a href="{% url 'logout' %}">Deconectare ({{ user.username }})</a></li>
+                {% else %}
+                    <li><a href="{% url 'login' %}">Autentificare</a></li>
+                    <li><a href="{% url 'inregistrare' %}">Înregistrare</a></li>
+                {% endif %}
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        {% if messages %}
+            <ul class="mesaje">
+                {% for message in messages %}
+                    <li class="{{ message.tags }}">{{ message }}</li>
+                {% endfor %}
+            </ul>
+        {% endif %}
+
+        {% block continut %}{% endblock %}
+    </main>
+
+    <footer>
+        <p>&copy; {{ an_curent }} {{ firma.nume }}. Toate drepturile rezervate.</p>
+        <p>
+            Înființată în {{ firma.an_infiintare }} · CUI: {{ firma.cui }}
+            · {{ firma.numar_angajati }} angajați
+        </p>
+        <p>Telefon: {{ firma.telefon }} · Adresa: {{ firma.adresa }}</p>
+        <p>Adresa ta IP: {{ request.ip_client }}</p>
+    </footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}Autentificare{% endblock %}
+
+{% block continut %}
+<section class="formular">
+    <h1>Autentificare</h1>
+
+    <form method="post">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="erori-formular">
+                {% for eroare in form.non_field_errors %}
+                    <p>{{ eroare }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for camp in form %}
+            <div class="camp">
+                <label for="{{ camp.id_for_label }}">{{ camp.label }}</label>
+                {{ camp }}
+                {% if camp.help_text %}
+                    <small>{{ camp.help_text }}</small>
+                {% endif %}
+                {% for eroare in camp.errors %}
+                    <p class="eroare-camp">{{ eroare }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Autentifică-te</button>
+    </form>
+
+    {% if poate_retrimite %}
+        <form method="post" action="{% url 'retrimite_mail' %}">
+            {% csrf_token %}
+            <p>Nu ai primit e-mailul, sau a ajuns în Spam?</p>
+            <button type="submit">Retrimite e-mailul de confirmare</button>
+        </form>
+    {% endif %}
+
+    <p>Nu ai cont? <a href="{% url 'inregistrare' %}">Înregistrează-te</a></p>
+</section>
+{% endblock %}

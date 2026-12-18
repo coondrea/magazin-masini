@@ -1,0 +1,89 @@
+{% extends "app_magazin/baza.html" %}
+{% load static %}
+
+{% block titlu %}Pagina principală{% endblock %}
+
+{% block continut %}
+    <section id="banner" class="banner">
+        <h1>Găsește mașina potrivită pentru tine</h1>
+        <p>{{ descriere }}</p>
+
+        <form method="get" action="{% url 'produse' %}">
+            <label>Preț maxim (€):
+                <input type="number" name="pret_max" min="0">
+            </label>
+            <label>Combustibil:
+                <select name="combustibil">
+                    <option value="">Oricare</option>
+                    <option value="benzina">Benzină</option>
+                    <option value="diesel">Diesel</option>
+                    <option value="hibrid">Hibrid</option>
+                    <option value="electric">Electric</option>
+                </select>
+            </label>
+            <label>Stare:
+                <select name="stare">
+                    <option value="">Oricare</option>
+                    <option value="noua">Nouă</option>
+                    <option value="second-hand">Second-hand</option>
+                </select>
+            </label>
+            <button type="submit">Caută</button>
+        </form>
+    </section>
+    <section>
+        <img src="{% static 'imagini/acasa.jpg' %}" alt="Mașini în showroom">
+    </section>
+
+    <section id="categorii">
+        <h2>Categorii</h2>
+        <div class="carduri">
+            <a class="card" href="{% url 'categorii' %}">SUV</a>
+            <a class="card" href="{% url 'categorii' %}">Berlină</a>
+            <a class="card" href="{% url 'categorii' %}">Hatchback</a>
+            <a class="card" href="{% url 'categorii' %}">Break</a>
+        </div>
+    </section>
+
+    <section id="recomandate">
+        <h2>Mașini recomandate</h2>
+        <div class="carduri">
+            <div class="card">
+                <h3>Exemplu 1</h3>
+                <p>Preț: 15.000 €</p>
+                <a href="{% url 'produse' %}">Detalii</a>
+            </div>
+            <div class="card">
+                <h3>Exemplu 2</h3>
+                <p>Preț: 22.500 €</p>
+                <a href="{% url 'produse' %}">Detalii</a>
+            </div>
+            <div class="card">
+                <h3>Exemplu 3</h3>
+                <p>Preț: 9.800 €</p>
+                <a href="{% url 'produse' %}">Detalii</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="branduri">
+        <h2>Branduri</h2>
+        <div class="carduri">
+            <div class="card">Dacia</div>
+            <div class="card">Volkswagen</div>
+            <div class="card">BMW</div>
+            <div class="card">Toyota</div>
+        </div>
+    </section>
+
+    {% if utiliz %}
+        <p>
+            {% if are_permisiune %}
+                <strong>Confirmare:</strong> Utilizatorul <em>{{ utiliz.username }}</em>
+                are minim o permisiune asociată!
+            {% else %}
+                Utilizatorul <em>{{ utiliz.username }}</em> nu are permisiunile asociate.
+            {% endif %}
+        </p>
+    {% endif %}
+{% endblock %}

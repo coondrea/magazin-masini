@@ -12,8 +12,23 @@ https://docs.djangoproject.com/en/6.1/ref/settings/
 
 from pathlib import Path
 
+import os
 # Build paths inside the project like this: BASE_DIR / 'subdir'.
 BASE_DIR = Path(__file__).resolve().parent.parent
+
+def incarca_env():
+    """Citeste variabilele din fisierul .env (ignorat de git), fara biblioteci externe."""
+    fisier = BASE_DIR / ".env"
+    if fisier.exists():
+        for linie in fisier.read_text(encoding="utf-8").splitlines():
+            linie = linie.strip()
+            if linie and not linie.startswith("#") and "=" in linie:
+                cheie, valoare = linie.split("=", 1)
+                os.environ.setdefault(cheie.strip(), valoare.strip().strip('"').strip("'"))
+
+
+incarca_env()
+
 
 
 # Quick-start development settings - unsuitable for production
@@ -37,6 +52,8 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
+    'django.contrib.postgres',
+    'django.contrib.sitemaps',
     'app_magazin'
 ]
 
@@ -56,13 +73,14 @@ ROOT_URLCONF = 'magazin_masini.urls'
 TEMPLATES = [
     {
         'BACKEND': 'django.template.backends.django.DjangoTemplates',
-        'DIRS': [],
+        'DIRS': [BASE_DIR / 'templates'],
         'APP_DIRS': True,
         'OPTIONS': {
             'context_processors': [
                 'django.template.context_processors.request',
                 'django.contrib.auth.context_processors.auth',
                 'django.contrib.messages.context_processors.messages',
+                'app_magazin.ctx_processors.date_firma',
             ],
         },
     },
@@ -75,10 +93,18 @@ WSGI_APPLICATION = 'magazin_masini.wsgi.application'
 # https://docs.djangoproject.com/en/6.1/ref/settings/#databases
 
 DATABASES = {
-    'default': {
-        'ENGINE': 'django.db.backends.sqlite3',
-        'NAME': BASE_DIR / 'db.sqlite3',
+    'default': { 
+        'ENGINE': 'django.db.backends.postgresql',
+        'OPTIONS': { 
+                'options': '-c search_path=django' 
+        },
+        'NAME': 'django_masini',     # un string cu numele bazei de date
+        'USER': 'luca1',      # username-ul pentru conexiunea la baza de date
+        'PASSWORD': os.environ.get('DB_PASSWORD', ''),  # parola userului creat în baza de date, cu care ne vom conecta
+        'HOST': 'localhost',  # IP-ul serverului bazei de date (poate fi și localhost)
+        'PORT': '5433',       # portul pentru PostgreSQL (pe care l-ați setat la instalare; portul implicit e 5432
     }
+
 }
 
 
@@ -116,14 +142,185 @@ USE_TZ = True
 # Static files (CSS, JavaScript, Images)
 # https://docs.djangoproject.com/en/6.1/howto/static-files/
 
-STATIC_URL = 'static/'
+STATIC_URL = '/static/'
+STATICFILES_DIRS = [BASE_DIR / "static"]
+STATIC_ROOT = BASE_DIR / "staticfiles"
+
+MEDIA_URL = '/media/'
+MEDIA_ROOT = BASE_DIR / "media"
 
 
 # Email
 # https://docs.djangoproject.com/en/6.1/topics/email/#topic-email-configuration
 
-MAILERS = {
-    'default': {
-        'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+#MAILERS = {
+    #'default': {
+        #'BACKEND': 'django.core.mail.backends.console.EmailBackend',
+    #},
+#}
+
+
+#setari email
+EMAIL_BACKEND = 'django.core.mail.backends.smtp.EmailBackend'
+EMAIL_HOST = 'smtp.gmail.com'
+EMAIL_PORT = 587 
+EMAIL_USE_TLS = True 
+EMAIL_HOST_USER = 'magazinmasinidjango@gmail.com'
+EMAIL_HOST_PASSWORD = os.environ.get('EMAIL_HOST_PASSWORD', '')
+DEFAULT_FROM_EMAIL = 'Da-Boss <magazinmasinidjango@gmail.com>'
+
+
+
+
+# Datele firmei, afișate în footer prin context processor
+DATE_FIRMA = {
+    "nume": "Magazin Mașini SRL",
+    "an_infiintare": 2015,
+    "telefon": "0721 000 001",
+    "adresa": "Bd. Exemplu nr. 10, Sector 1, București",
+    "cui": "RO12345678",
+    "numar_angajati": 25,
+}
+
+
+from django.contrib.messages import constants as message_constants
+
+MESSAGE_STORAGE = 'django.contrib.messages.storage.session.SessionStorage'
+MESSAGE_LEVEL = message_constants.DEBUG
+
+
+AUTH_USER_MODEL = "app_magazin.Utilizator"
+
+LOGIN_URL = "login"
+
+
+
+
+
+
+import logging
+
+(BASE_DIR / "logs").mkdir(exist_ok=True)
+
+LOGGING = {
+    "version": 1,
+    "disable_existing_loggers": False,
+    "formatters": {
+        "verbose": {
+            "format": "{levelname} {asctime} {module} {funcName} {lineno} {process} {message}",
+            "style": "{",
+        },
+        "simple": {
+            "format": "{levelname} {message}",
+            "style": "{",
+        },
+    },
+    "filters": {
+        "doar_debug": {
+            "()": "magazin_masini.filtre_log.FiltruNivel",
+            "nivel": logging.DEBUG,
+        },
+        "doar_info": {
+            "()": "magazin_masini.filtre_log.FiltruNivel",
+            "nivel": logging.INFO,
+        },
+        "doar_warning": {
+            "()": "magazin_masini.filtre_log.FiltruNivel",
+            "nivel": logging.WARNING,
+        },
+        "doar_error": {
+            "()": "magazin_masini.filtre_log.FiltruNivel",
+            "nivel": logging.ERROR,
+        },
+        "doar_critical": {
+            "()": "magazin_masini.filtre_log.FiltruNivel",
+            "nivel": logging.CRITICAL,
+        },
+    },
+    "handlers": {
+        "console": {
+            "level": "WARNING",
+            "class": "logging.StreamHandler",
+            "formatter": "simple",
+        },
+        "fisier_debug": {
+            "level": "DEBUG",
+            "class": "logging.FileHandler",
+            "filename": str(BASE_DIR / "logs" / "debug.log"),
+            "encoding": "utf-8",
+            "formatter": "verbose",
+            "filters": ["doar_debug"],
+        },
+        "fisier_info": {
+            "level": "DEBUG",
+            "class": "logging.FileHandler",
+            "filename": str(BASE_DIR / "logs" / "info.log"),
+            "encoding": "utf-8",
+            "formatter": "verbose",
+            "filters": ["doar_info"],
+        },
+        "fisier_warning": {
+            "level": "DEBUG",
+            "class": "logging.FileHandler",
+            "filename": str(BASE_DIR / "logs" / "warning.log"),
+            "encoding": "utf-8",
+            "formatter": "verbose",
+            "filters": ["doar_warning"],
+        },
+        "fisier_error": {
+            "level": "DEBUG",
+            "class": "logging.FileHandler",
+            "filename": str(BASE_DIR / "logs" / "error.log"),
+            "encoding": "utf-8",
+            "formatter": "verbose",
+            "filters": ["doar_error"],
+        },
+        "fisier_critical": {
+            "level": "DEBUG",
+            "class": "logging.FileHandler",
+            "filename": str(BASE_DIR / "logs" / "critical.log"),
+            "encoding": "utf-8",
+            "formatter": "verbose",
+            "filters": ["doar_critical"],
+        },
+    },
+    "loggers": {
+        "app_magazin": {
+            "handlers": [
+                "console",
+                "fisier_debug",
+                "fisier_info",
+                "fisier_warning",
+                "fisier_error",
+                "fisier_critical",
+            ],
+            "level": "DEBUG",
+            "propagate": False,
+        },
     },
 }
+
+
+
+
+
+
+N_MAX_403 = 5
+
+# Cate ore e valabil linkul de confirmare a e-mailului
+ORE_VALABILITATE_COD = 24
+
+
+# lab 9
+K_STERGERE_NECONFIRMATI = 2     # la fiecare K minute se sterg conturile neconfirmate
+T_VECHIME_NECONFIRMAT = 10      # ... mai vechi de T minute
+Z_NEWSLETTER = "marti"          # ziua newsletter-ului (luni, marti, miercuri, joi, vineri, sambata, duminica)
+O_NEWSLETTER = "10:00"          # ora newsletter-ului
+X_VECHIME_NEWSLETTER = 60       # newsletter doar utilizatorilor mai vechi de X minute
+M_CURATARE_SESIUNI = 15         # la fiecare M minute se curata sesiunile expirate
+Z2_BACKUP = "duminica"          # ziua backup-ului
+O2_BACKUP = "03:00"             # ora backup-ului
+
+ADRESA_SITE = "http://127.0.0.1:8000"
+PG_DUMP_CALE = r"C:\Program Files\PostgreSQL\18\bin\pg_dump.exe"
+SCHEMA_BAZA_DATE = "django"

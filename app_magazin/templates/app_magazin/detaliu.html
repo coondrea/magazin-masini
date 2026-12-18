@@ -1,0 +1,24 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}{{ titlu_pagina }}{% endblock %}
+
+{% block continut %}
+<section class="formular">
+    <h1>{{ titlu_pagina }}</h1>
+
+    <table class="detalii">
+        {% for eticheta, valoare in campuri %}
+            <tr>
+                <th>{{ eticheta }}</th>
+                <td>
+                    {% if valoare.get_absolute_url %}
+                        <a href="{{ valoare.get_absolute_url }}">{{ valoare }}</a>
+                    {% else %}
+                        {{ valoare|default:"—" }}
+                    {% endif %}
+                </td>
+            </tr>
+        {% endfor %}
+    </table>
+</section>
+{% endblock %}

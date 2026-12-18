@@ -1,0 +1,32 @@
+{% extends "app_magazin/baza.html" %}
+{% load static %}
+{% block titlu %}Despre{% endblock %}
+
+{% block continut %}
+    <h1>Despre noi</h1>
+
+    <section id="prezentare">
+        <h2>Prezentarea firmei</h2>
+        <p>
+            Suntem un magazin online de autoturisme noi și second-hand.
+            Punem la dispoziția clienților o ofertă variată, verificată
+            și transparentă, bazată pe încredere, calitate și servicii
+            corecte înainte și după vânzare.
+        </p>
+        <img src="{% static 'imagini/despre.jpg' %}" alt="Showroom-ul nostru">
+    </section>
+
+    <section id="sedii">
+        <h2>Sediile noastre</h2>
+        <div class="carduri">
+            {% for sediu in sedii %}
+                <div class="card">
+                    <h3>{{ sediu.oras }}</h3>
+                    <p>{{ sediu.adresa }}</p>
+                    <p>Telefon: {{ sediu.telefon }}</p>
+                    <p>Program: {{ sediu.program }}</p>
+                </div>
+            {% endfor %}
+        </div>
+    </section>
+{% endblock %}

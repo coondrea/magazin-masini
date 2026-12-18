@@ -1,0 +1,10 @@
+Bun venit pe Magazin Mașini!
+
+Salut, {{ utilizator.first_name }} {{ utilizator.last_name }}!
+
+Contul tău cu numele de utilizator "{{ utilizator.username }}" a fost creat.
+Pentru a-l activa, confirmă adresa de e-mail accesând linkul:
+
+{{ link }}
+
+Linkul este valabil {{ ore_valabilitate }} de ore.

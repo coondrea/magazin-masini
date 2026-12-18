@@ -1,0 +1,43 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}Editează datele{% endblock %}
+
+{% block continut %}
+<section class="formular">
+    <h1>Editează datele</h1>
+
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+
+        {% if form.non_field_errors %}
+            <div class="erori-formular">
+                {% for eroare in form.non_field_errors %}
+                    <p>{{ eroare }}</p>
+                {% endfor %}
+            </div>
+        {% endif %}
+
+        {% for camp in form %}
+            {% if camp.name == "telefon" %}
+                <h2>Date de profil</h2>
+                <p><small>Dacă nu ai profil și nu completezi nimic aici, nu se creează unul.</small></p>
+            {% endif %}
+
+            <div class="camp">
+                <label for="{{ camp.id_for_label }}">{{ camp.label }}</label>
+                {{ camp }}
+                {% if camp.help_text %}
+                    <small>{{ camp.help_text }}</small>
+                {% endif %}
+                {% for eroare in camp.errors %}
+                    <p class="eroare-camp">{{ eroare }}</p>
+                {% endfor %}
+            </div>
+        {% endfor %}
+
+        <button type="submit">Salvează modificările</button>
+    </form>
+
+    <p><a href="{% url 'profil' %}">Înapoi la profil</a></p>
+</section>
+{% endblock %}

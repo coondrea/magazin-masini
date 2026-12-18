@@ -1,0 +1,37 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}Eroare 403{% endblock %}
+
+{% block continut %}
+<section class="eroare-403">
+    <p class="salut">
+        {% if user.is_authenticated %}
+            Salut {{ user.username }}
+        {% else %}
+            Salut preastimate anonim
+        {% endif %}
+    </p>
+
+    <h1>{{ titlu|default:"Eroare 403" }}</h1>
+
+    <p>Nu este permis accesul la resursa curentă.</p>
+
+    {% if mesaj_personalizat %}
+        <p class="motiv">{{ mesaj_personalizat }}</p>
+    {% endif %}
+
+    <p>
+        Ai ajuns pe o pagină de tip 403 de <strong>{{ nr_403 }}</strong>
+        ori în această sesiune.
+    </p>
+
+    {% if nr_403 > n_max_403 %}
+        <p class="atentie-403">
+            Atenție! Ai depășit numărul maxim de {{ n_max_403 }} accesări
+            ale unor pagini interzise. Încercările repetate pot fi monitorizate.
+        </p>
+    {% endif %}
+
+    <p><a href="{% url 'index' %}">Înapoi la pagina principală</a></p>
+</section>
+{% endblock %}

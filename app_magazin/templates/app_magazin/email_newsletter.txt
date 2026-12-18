@@ -1,0 +1,13 @@
+Salut, {{ utilizator.first_name }}!
+
+Newsletter-ul de pe {{ data_azi|date:"d.m.Y" }}. Avem acum {{ nr_disponibile }} mașini disponibile.
+{% if recomandata %}
+Alese pentru tine:
+- {{ recomandata.model }} ({{ recomandata.an_fabricatie }}), {{ recomandata.pret|floatformat:0 }} €
+  {{ adresa_site }}{{ recomandata.get_absolute_url }}
+{% endif %}{% if masini_noi %}
+Cele mai noi mașini:
+{% for masina in masini_noi %}- {{ masina.model }} ({{ masina.an_fabricatie }}), {{ masina.pret|floatformat:0 }} €
+  {{ adresa_site }}{{ masina.get_absolute_url }}
+{% endfor %}{% endif %}
+Primești acest mesaj pentru că ai bifat opțiunea de newsletter la crearea contului.

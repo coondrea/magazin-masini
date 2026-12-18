@@ -1,0 +1,46 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}Confirmare e-mail{% endblock %}
+
+{% block continut %}
+<section class="formular">
+    {% if stare == "confirmat" %}
+        <h1>Bun venit, {{ utilizator.first_name }}!</h1>
+        <p>
+            Adresa ta de e-mail a fost confirmată cu succes, iar contul
+            <strong>{{ utilizator.username }}</strong> este acum activ.
+        </p>
+        <p>Ce poți face acum pe site:</p>
+        <ul>
+            <li>te autentifici în contul tău;</li>
+            <li>explorezi mașinile noi și second-hand, cu detaliile lor, sediile și serviciile noastre;</li>
+            <li>îți completezi profilul și îți poți schimba oricând datele sau parola.</li>
+        </ul>
+        <p><a href="{% url 'profil' %}">Mergi la profilul tău</a></p>
+
+    {% elif stare == "deja" %}
+        <h1>E-mailul a fost deja confirmat</h1>
+        <p>
+            Adresa de e-mail a contului <strong>{{ utilizator.username }}</strong>
+            a fost confirmată mai înainte. Nu mai trebuie să faci nimic.
+        </p>
+        <p><a href="{% url 'profil' %}">Mergi la profilul tău</a></p>
+
+    {% elif stare == "expirat" %}
+        <h1>Linkul de confirmare a expirat</h1>
+        <p>
+            Linkul era valabil doar un interval de timp. Autentifică-te cu contul tău
+            și apasă pe „Retrimite e-mailul de confirmare", ca să primești un link nou.
+        </p>
+        <p><a href="{% url 'login' %}">Mergi la autentificare</a></p>
+
+    {% else %}
+        <h1>Link de confirmare invalid</h1>
+        <p>
+            Nu am găsit niciun cont asociat acestui link. Verifică dacă ai copiat
+            adresa întreagă din e-mail.
+        </p>
+        <p><a href="{% url 'index' %}">Înapoi la pagina principală</a></p>
+    {% endif %}
+</section>
+{% endblock %}

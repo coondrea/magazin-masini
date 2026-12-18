@@ -22,3 +22,14 @@ staticfiles/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Backup-uri generate de taskul programat
+backups/
+
+# Ghid personal de prezentare (nu se publica)
+ghid_prezentare/
+
+# Fisiere generate / date locale
+backup.sql
+temp.pdf
+logs/

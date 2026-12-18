@@ -1,0 +1,257 @@
+/* ===== Baza ===== */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background-color: #f4f6f8;
+    color: #222;
+    line-height: 1.5;
+}
+
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* ===== Header și meniu ===== */
+header {
+    background-color: #1f2d3d;
+    color: white;
+}
+
+.logo {
+    padding: 15px 20px 5px 20px;
+    font-size: 24px;
+    font-weight: bold;
+}
+
+.meniu {
+    list-style: none;
+    margin: 0;
+    padding: 0 10px 0 10px;
+    display: flex;
+    flex-wrap: wrap;
+}
+
+.meniu li {
+    position: relative;
+}
+
+.meniu a {
+    display: block;
+    padding: 12px 16px;
+    color: white;
+    text-decoration: none;
+}
+
+.meniu a:hover {
+    background-color: #35495e;
+}
+
+/* ===== Submeniul derulant ===== */
+.submeniu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    min-width: 200px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    background-color: #2c3e50;
+    z-index: 10;
+}
+
+.meniu li:hover > .submeniu {
+    display: block;
+}
+
+/* ===== Conținut ===== */
+section {
+    background-color: white;
+    margin-bottom: 20px;
+    padding: 20px;
+    border-radius: 6px;
+}
+
+img {
+    max-width: 100%;
+    height: auto;
+}
+
+/* ===== Banner (fundal cu imagine; activăm când avem imaginea) ===== */
+.banner {
+    background-color: #35495e;
+    color: white;
+    text-align: center;
+    padding: 60px 20px;
+    background-image: url('../imagini/banner.jpg');
+    background-size: cover;
+    background-position: center;
+}
+
+/* ===== Carduri (categorii, mașini recomandate, branduri) ===== */
+.carduri {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+.card {
+    border: 1px solid #ddd;
+    border-radius: 6px;
+    padding: 15px;
+    text-align: center;
+}
+
+/* ===== Footer ===== */
+footer {
+    background-color: #1f2d3d;
+    color: #ccc;
+    text-align: center;
+    padding: 20px;
+    font-size: 14px;
+}
+section img {
+    display: block;
+    margin: 15px auto;
+    border-radius: 6px;
+}
+
+.banner h1,
+.banner p {
+    text-shadow: 0 1px 4px black;
+}
+
+/* ===== Ecrane mici (responsive) ===== */
+@media (max-width: 700px) {
+    .meniu {
+        flex-direction: column;
+    }
+
+    .submeniu {
+        display: block;
+        position: static;
+        background-color: #35495e;
+    }
+
+    .submeniu a {
+        padding-left: 35px;
+    }
+
+    main {
+        padding: 10px;
+    }
+}
+
+
+
+.formular {
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+.formular .camp {
+    margin-bottom: 16px;
+}
+
+.formular label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 4px;
+}
+
+.formular input,
+.formular select {
+    width: 100%;
+    padding: 8px;
+    box-sizing: border-box;
+    border: 1px solid #bbb;
+    border-radius: 4px;
+}
+
+.formular small {
+    display: block;
+    color: #666;
+    margin-top: 3px;
+}
+
+.formular .eroare-camp {
+    color: #b71c1c;
+    font-weight: bold;
+    margin: 4px 0 0 0;
+}
+
+.formular .erori-formular {
+    background-color: #ffebee;
+    border: 2px solid #d32f2f;
+    color: #b71c1c;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 16px;
+}
+
+.formular button {
+    background-color: #35495e;
+    color: #fff;
+    border: none;
+    padding: 10px 22px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 15px;
+}
+
+.formular button:hover {
+    background-color: #2c3e50;
+}
+
+
+
+
+
+
+
+
+.eroare-403 {
+    max-width: 700px;
+    margin: 0 auto;
+    text-align: center;
+}
+
+.eroare-403 .salut {
+    color: #666;
+    font-style: italic;
+}
+
+.eroare-403 .motiv {
+    font-weight: bold;
+}
+
+.atentie-403 {
+    color: red;
+    font-weight: bold;
+    border: 2px solid red;
+    padding: 10px;
+    border-radius: 6px;
+}
+
+.detalii {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.detalii th,
+.detalii td {
+    padding: 8px 12px;
+    border-bottom: 1px solid #ddd;
+    text-align: left;
+}
+
+.detalii th {
+    width: 35%;
+    color: #35495e;
+}

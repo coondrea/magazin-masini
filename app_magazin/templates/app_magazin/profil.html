@@ -1,0 +1,40 @@
+{% extends "app_magazin/baza.html" %}
+
+{% block titlu %}Profilul meu{% endblock %}
+
+{% block continut %}
+<section class="formular">
+    <h1>Profilul meu</h1>
+
+    <h2>Date de cont</h2>
+    <ul class="date-profil">
+        <li><strong>Nume de utilizator:</strong> {{ date.username }}</li>
+        <li><strong>Prenume:</strong> {{ date.prenume }}</li>
+        <li><strong>Nume:</strong> {{ date.nume }}</li>
+        <li><strong>E-mail:</strong> {{ date.email }}</li>
+        <li><strong>Newsletter:</strong> {{ date.newsletter|yesno:"Da,Nu" }}</li>
+        <li><strong>Cont creat la:</strong> {{ date.data_inregistrare }}</li>
+        <li><strong>Ultima autentificare:</strong> {{ date.ultima_logare|default:"—" }}</li>
+    </ul>
+
+    <h2>Profil</h2>
+    {% if date.profil %}
+        {% if date.profil.poza_profil %}
+            <p><img src="{{ date.profil.poza_profil }}" alt="Poză de profil" style="max-width: 160px; border-radius: 8px;"></p>
+        {% endif %}
+        <ul class="date-profil">
+            <li><strong>Telefon:</strong> {{ date.profil.telefon|default:"—" }}</li>
+            <li><strong>Data nașterii:</strong> {{ date.profil.data_nasterii|default:"—" }}</li>
+            <li><strong>Adresa implicită:</strong> {{ date.profil.adresa_implicita|default:"—" }}</li>
+            <li><strong>Limba preferată:</strong> {{ date.profil.limba_preferata|default:"—" }}</li>
+        </ul>
+    {% else %}
+        <p>Nu ți-ai completat încă profilul.</p>
+    {% endif %}
+
+    <p>
+        <a href="{% url 'editeaza_profil' %}">Editează datele</a> ·
+        <a href="{% url 'schimba_parola' %}">Schimbă parola</a>
+    </p>
+</section>
+{% endblock %}

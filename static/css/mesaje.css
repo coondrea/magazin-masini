@@ -1,0 +1,104 @@
+ul.mesaje {
+    list-style: none;
+    margin: 0 0 20px 0;
+    padding: 0;
+}
+
+ul.mesaje li {
+    position: relative;
+    margin-bottom: 10px;
+    padding: 12px 16px 12px 54px;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+ul.mesaje li::before {
+    position: absolute;
+    left: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    text-align: center;
+    line-height: 28px;
+    font-weight: bold;
+    color: #fff;
+}
+
+/* DEBUG: aspect de consolă, linie punctată */
+ul.mesaje li.debug {
+    background-color: #f0f0f0;
+    color: #555;
+    border: 2px dashed #999;
+    font-family: "Courier New", monospace;
+    font-size: 13px;
+}
+ul.mesaje li.debug::before {
+    content: "#";
+    background-color: #888;
+    border-radius: 4px;
+}
+
+/* INFO: bară albastră în stânga */
+ul.mesaje li.info {
+    background-color: #e8f4fd;
+    color: #0d47a1;
+    border-left: 8px solid #2196f3;
+    border-radius: 0 8px 8px 0;
+}
+ul.mesaje li.info::before {
+    content: "i";
+    background-color: #2196f3;
+    font-style: italic;
+    font-family: Georgia, serif;
+}
+
+/* SUCCESS: gradient verde, umbră și apariție lină */
+ul.mesaje li.success {
+    background: linear-gradient(90deg, #c8f2d4, #f0fff4);
+    color: #1b5e20;
+    border: 1px solid #4caf50;
+    box-shadow: 0 3px 8px rgba(76, 175, 80, 0.35);
+    animation: aparitie 0.6s ease-out;
+}
+ul.mesaje li.success::before {
+    content: "\2713";
+    background-color: #4caf50;
+}
+
+/* WARNING: chenar dublu galben-portocaliu */
+ul.mesaje li.warning {
+    background-color: #fff8e1;
+    color: #7a5200;
+    border: 4px double #ffb300;
+}
+ul.mesaje li.warning::before {
+    content: "!";
+    background-color: #ffb300;
+    border-radius: 4px;
+}
+
+/* ERROR: roșu, text îngroșat și efect de tremur */
+ul.mesaje li.error {
+    background-color: #ffebee;
+    color: #b71c1c;
+    font-weight: bold;
+    border: 2px solid #d32f2f;
+    animation: tremur 0.5s;
+}
+ul.mesaje li.error::before {
+    content: "\2715";
+    background-color: #d32f2f;
+}
+
+@keyframes aparitie {
+    from { opacity: 0; transform: translateY(-10px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes tremur {
+    0%, 100% { transform: translateX(0); }
+    20%, 60% { transform: translateX(-6px); }
+    40%, 80% { transform: translateX(6px); }
+}
