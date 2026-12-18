@@ -1,0 +1,2 @@
+CRITICAL 2026-12-16 23:31:15,863 views fisier_pdf 251 24928 WeasyPrint nu poate fi încărcat (biblioteci lipsă?): cannot import name 'HTML_inexistent' from 'weasyprint' (C:\Users\Luca\AppData\Local\Programs\Python\Python315\Lib\site-packages\weasyprint\__init__.py)
+CRITICAL 2026-12-17 12:41:10,140 views fisier_pdf 253 24844 WeasyPrint nu poate fi încărcat (biblioteci lipsă?): cannot import name 'HTML_inexistent' from 'weasyprint' (C:\Users\Luca\AppData\Local\Programs\Python\Python315\Lib\site-packages\weasyprint\__init__.py)

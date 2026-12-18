@@ -10,7 +10,6 @@ env/
 # Django
 db.sqlite3
 *.sqlite3
-*.log
 media/
 staticfiles/
 
@@ -32,4 +31,3 @@ ghid_prezentare/
 # Fisiere generate / date locale
 backup.sql
 temp.pdf
-logs/

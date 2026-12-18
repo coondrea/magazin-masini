@@ -1,0 +1,7 @@
+WARNING 2026-12-16 23:34:03,964 views login_view 400 14920 Încercare de autentificare eșuată pentru 'luca'.
+WARNING 2026-12-17 12:30:48,108 views login_view 430 29460 Încercare de autentificare eșuată pentru 'luca'.
+WARNING 2026-12-17 12:38:56,459 views login_view 430 29460 Încercare de autentificare eșuată pentru 'luca'.
+WARNING 2026-12-17 12:56:31,181 views info 223 28744 Valoare invalidă pentru parametrul data: 'altceva'.
+WARNING 2026-12-17 12:57:08,149 views info 223 28744 Valoare invalidă pentru parametrul data: 'altceva'.
+WARNING 2026-12-17 16:23:06,386 views login_view 430 28744 Încercare de autentificare eșuată pentru 'luca'.
+WARNING 2026-12-17 16:28:18,701 views info 223 28744 Valoare invalidă pentru parametrul data: 'altceva'.
